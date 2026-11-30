@@ -25,20 +25,20 @@ jobs:
       - name: Terima Lisensi Android SDK
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Siapkan Web, Capacitor & Generate Logo
+      - name: Siapkan Web, Capacitor & Pasang Logo
         run: |
-          mkdir -p www assets
+          mkdir -p www
           cp index.html www/
-          cp logoo.jpg assets/icon-only.png
-          cp logoo.jpg assets/icon-foreground.png
-          cp logoo.jpg assets/icon-background.png
-          cp logoo.jpg assets/splash.png
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npm install -D @capacitor/assets
           npx cap init "Ibawwstore" "com.hapid.ibawwstore" --web-dir=www
           npx cap add android
-          npx capacitor-assets generate --android --iconBackgroundColor '#000000' --splashBackgroundColor '#000000'
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          for dir in android/app/src/main/res/mipmap-*; do
+            cp logoo.jpg "$dir/ic_launcher.png"
+            cp logoo.jpg "$dir/ic_launcher_round.png"
+            cp logoo.jpg "$dir/ic_launcher_foreground.png"
+          done
 
       - name: Build Debug APK
         run: |
