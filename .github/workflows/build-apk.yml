@@ -1,7 +1,7 @@
 name: Build Android APK
 
 on:
-  workflow_dispatch: # Biar bisa dijalankan manual lewat tombol
+  workflow_dispatch:
 
 jobs:
   build:
@@ -25,17 +25,19 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Siapkan folder web & Capacitor
+      - name: Siapkan Web, Capacitor & Generate Logo
         run: |
-          mkdir -p www
+          mkdir -p www assets
           cp index.html www/
-          # Jika ada file css/js terpisah, copy juga ke folder www:
-          # cp *.css www/ 2>/dev/null || true
-          # cp *.js www/ 2>/dev/null || true
+          cp logo.jpg assets/icon-only.png
+          cp logo.jpg assets/icon-foreground.png
+          cp logo.jpg assets/splash.png
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Aplikasi Hapid" "com.hapid.webapp" --web-dir=www
+          npm install -D @capacitor/assets
+          npx cap init "Ibawwstore" "com.hapid.ibawwstore" --web-dir=www
           npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#000000' --splashBackgroundColor '#000000'
 
       - name: Build Debug APK
         run: |
@@ -46,5 +48,5 @@ jobs:
       - name: Upload APK ke Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: app-debug-apk
+          name: ibawwstore-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
