@@ -29,9 +29,9 @@ jobs:
         run: |
           mkdir -p www assets
           cp index.html www/
-          cp logo.jpg assets/icon-only.png
-          cp logo.jpg assets/icon-foreground.png
-          cp logo.jpg assets/splash.png
+          cp logoo.jpg assets/icon-only.png
+          cp logoo.jpg assets/icon-foreground.png
+          cp logoo.jpg assets/splash.png
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npm install -D @capacitor/assets
