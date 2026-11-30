@@ -29,7 +29,8 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/
-          python3 -c "from PIL import Image; Image.open('logoo.jpg').convert('RGBA').save('logo_asli.png', 'PNG')" || convert logoo.jpg PNG32:logo_asli.png
+          pip install pillow
+          python3 -c "from PIL import Image; Image.open('logoo.jpg').convert('RGBA').save('logo_asli.png', 'PNG')"
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Ibawwstore" "com.hapid.ibawwstore" --web-dir=www
