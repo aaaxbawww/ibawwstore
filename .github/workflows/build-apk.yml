@@ -25,19 +25,20 @@ jobs:
       - name: Terima Lisensi Android SDK
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Siapkan Web, Capacitor & Pasang Logo
+      - name: Siapkan Web, Capacitor & Konversi Logo PNG Asli
         run: |
           mkdir -p www
           cp index.html www/
+          python3 -c "from PIL import Image; Image.open('logoo.jpg').convert('RGBA').save('logo_asli.png', 'PNG')" || convert logoo.jpg PNG32:logo_asli.png
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "Ibawwstore" "com.hapid.ibawwstore" --web-dir=www
           npx cap add android
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           for dir in android/app/src/main/res/mipmap-*; do
-            cp logoo.jpg "$dir/ic_launcher.png"
-            cp logoo.jpg "$dir/ic_launcher_round.png"
-            cp logoo.jpg "$dir/ic_launcher_foreground.png"
+            cp logo_asli.png "$dir/ic_launcher.png"
+            cp logo_asli.png "$dir/ic_launcher_round.png"
+            cp logo_asli.png "$dir/ic_launcher_foreground.png"
           done
 
       - name: Build Debug APK
